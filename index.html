@@ -67,6 +67,10 @@ button{font:inherit;cursor:pointer}
 .letter::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:2px;opacity:.6}
 .letter p{margin:0}
 .letter .l2{font-size:clamp(36px,10vw,48px);line-height:1}
+.letter .l3{margin-top:10px;font-size:clamp(12px,3.4vw,15px);letter-spacing:.16em;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.letter .l3::before,.letter .l3::after{content:"";width:22px;height:1px;background:var(--gold)}
+:root.gai .letter .l3{color:var(--ink)}
+.letter .l4{width:min(62%,220px);margin-top:4px;color:var(--gold)}
 .letter .l1{font-size:10.5px;color:var(--soft);font-weight:500}
 .pocket{z-index:3;width:100%;height:100%;filter:drop-shadow(0 -1px 1px rgba(0,0,0,.06))}
 .grain{z-index:4;pointer-events:none;border-radius:8px;mix-blend-mode:multiply;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -77,7 +81,7 @@ button{font:inherit;cursor:pointer}
 .flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;overflow:visible}
 .flap .f{filter:drop-shadow(0 3px 3px rgba(0,0,0,.16))}
 .flap .l{transform:rotateY(180deg)}
-.seal{z-index:7;inset:auto;left:50%;top:47%;width:21%;aspect-ratio:3/4;transform:translate(-50%,-50%);border:0;padding:0;background:none;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.seal{z-index:7;inset:auto;left:50%;top:47%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:none;border-radius:50%;-webkit-tap-highlight-color:transparent}
 .seal::before{content:"";position:absolute;inset:-6%;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 70%,transparent);animation:glow 2.4s ease-out infinite}
 @keyframes glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 55%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
 .half{position:absolute;inset:0;transition:transform .7s cubic-bezier(.4,0,.6,1),opacity .6s}
@@ -218,7 +222,7 @@ details.demo summary::-webkit-details-marker{display:none}
     <div class="env">
       <div class="shadow"></div>
       <div class="back"></div>
-      <div class="letter"><p class="l1 caps">Trân trọng kính mời</p><p class="l2 script" id="lNames">Hoàn &amp; Uyên</p></div>
+      <div class="letter"><p class="l1 caps">Trân trọng kính mời</p><p class="l2 script" id="lNames">Hoàn &amp; Uyên</p><p class="l3 num" id="lDate"></p><svg class="l4" viewBox="0 0 240 44" aria-hidden="true"><g transform="translate(4,52) rotate(-90) scale(.8)"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M40 118C30 90 28 60 38 4"/><path d="M33 88c-10-4-16-12-17-22 9 3 15 11 17 22zM31 64c-9-5-13-13-13-22 8 4 13 12 13 22zM33 40c-7-6-9-14-8-22 7 5 9 13 8 22zM36 72c8-6 15-8 21-6-4 6-12 9-21 6zM37 46c7-6 13-9 19-8-3 6-10 10-19 8z"/></g></g><g transform="translate(236,52) scale(-1,1) rotate(-90) scale(.8)"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M40 118C30 90 28 60 38 4"/><path d="M33 88c-10-4-16-12-17-22 9 3 15 11 17 22zM31 64c-9-5-13-13-13-22 8 4 13 12 13 22zM33 40c-7-6-9-14-8-22 7 5 9 13 8 22zM36 72c8-6 15-8 21-6-4 6-12 9-21 6zM37 46c7-6 13-9 19-8-3 6-10 10-19 8z"/></g></g><path transform="translate(120,24) scale(.8)" d="M0,4 C-6,-2 -10,-6 -6,-9 C-3,-11 0,-8 0,-6 C0,-8 3,-11 6,-9 C10,-6 6,-2 0,4Z" fill="var(--rose)"/></svg></div>
       <svg class="pocket" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 2Q0 0 2 0L50 45 2 80Q0 80 0 78Z" fill="url(#gL)"/>
         <path d="M100 2Q100 0 98 0L50 45 98 80Q100 80 100 78Z" fill="url(#gR)"/>
@@ -371,17 +375,16 @@ function vietqr(memo){const a=tlv('00','A000000727')+tlv('01',tlv('00',BANK.bin)
 const maps=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 
 // ===== wax seal = the full hanging-tag logo, oval, no date =====
-const blob=(()=>{const n=36,cx=75,cy=100,rx=72,ry=96;let d='';for(let i=0;i<=n;i++){const t=i/n*Math.PI*2,w=1+.035*Math.sin(t*7)+.02*Math.sin(t*13+1);d+=(i?'L':'M')+(cx+Math.cos(t)*rx*w).toFixed(1)+' '+(cy+Math.sin(t)*ry*w).toFixed(1)}return d+'Z'})();
-const seal=k=>`<svg viewBox="0 0 150 200" aria-hidden="true"><defs><radialGradient id="w${k}" cx="35%" cy="26%" r="85%"><stop offset="0" stop-color="var(--wax)"/><stop offset=".75" stop-color="var(--wax2)"/><stop offset="1" stop-color="var(--wax2)"/></radialGradient></defs>
+const blob=(()=>{const n=36,cx=100,cy=100,rx=94,ry=94;let d='';for(let i=0;i<=n;i++){const t=i/n*Math.PI*2,w=1+.035*Math.sin(t*7)+.02*Math.sin(t*13+1);d+=(i?'L':'M')+(cx+Math.cos(t)*rx*w).toFixed(1)+' '+(cy+Math.sin(t)*ry*w).toFixed(1)}return d+'Z'})();
+const seal=k=>`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="w${k}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="var(--wax)"/><stop offset=".75" stop-color="var(--wax2)"/><stop offset="1" stop-color="var(--wax2)"/></radialGradient></defs>
 <path d="${blob}" fill="url(#w${k})" style="filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))"/>
-<ellipse cx="75" cy="100" rx="60" ry="84" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="5"/>
-<ellipse cx="75" cy="100" rx="60" ry="84" fill="none" stroke="var(--waxt)" stroke-opacity=".75" stroke-width="3.2"/>
-<ellipse cx="75" cy="100" rx="53" ry="77" fill="none" stroke="var(--waxt)" stroke-opacity=".5" stroke-width="1"/>
-<circle cx="63" cy="34" r="2.6" fill="none" stroke="var(--waxt)" stroke-opacity=".5" stroke-width="1"/><circle cx="87" cy="34" r="2.6" fill="none" stroke="var(--waxt)" stroke-opacity=".5" stroke-width="1"/>
-<g font-family="Alex Brush,cursive" text-anchor="middle"><text x="75.8" y="90.8" font-size="38" fill="#000" fill-opacity=".25">Hoàn</text><text x="75" y="90" font-size="38" fill="var(--waxt)" fill-opacity=".95">Hoàn</text>
-<text x="75.8" y="141.8" font-size="38" fill="#000" fill-opacity=".25">Uyên</text><text x="75" y="141" font-size="38" fill="var(--waxt)" fill-opacity=".95">Uyên</text></g>
-<text x="75" y="110" text-anchor="middle" font-family="Playfair Display,serif" font-size="15" fill="var(--waxt)" fill-opacity=".85">&amp;</text>
-<path transform="translate(75,158) scale(.85)" d="M0,4 C-6,-2 -10,-6 -6,-9 C-3,-11 0,-8 0,-6 C0,-8 3,-11 6,-9 C10,-6 6,-2 0,4Z" fill="var(--waxt)" fill-opacity=".9"/></svg>`;
+<circle cx="100" cy="100" r="80" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="5"/>
+<circle cx="100" cy="100" r="80" fill="none" stroke="var(--waxt)" stroke-opacity=".75" stroke-width="3.2"/>
+<circle cx="100" cy="100" r="73" fill="none" stroke="var(--waxt)" stroke-opacity=".5" stroke-width="1"/>
+<g font-family="Alex Brush,cursive" text-anchor="middle"><text x="100.8" y="88.8" font-size="40" fill="#000" fill-opacity=".25">Hoàn</text><text x="100" y="88" font-size="40" fill="var(--waxt)" fill-opacity=".95">Hoàn</text>
+<text x="100.8" y="141.8" font-size="40" fill="#000" fill-opacity=".25">Uyên</text><text x="100" y="141" font-size="40" fill="var(--waxt)" fill-opacity=".95">Uyên</text></g>
+<text x="100" y="110" text-anchor="middle" font-family="Playfair Display,serif" font-size="15" fill="var(--waxt)" fill-opacity=".85">&amp;</text>
+<path transform="translate(100,160) scale(.85)" d="M0,4 C-6,-2 -10,-6 -6,-9 C-3,-11 0,-8 0,-6 C0,-8 3,-11 6,-9 C10,-6 6,-2 0,4Z" fill="var(--waxt)" fill-opacity=".9"/></svg>`;
 
 const ev=e=>`<span class="tg">${e.tag}</span><p class="at caps">${e.at}</p>${e.pre?`<p class="at caps" style="font-weight:600;margin-top:6px">${e.pre}</p>`:''}
 <p class="place script">${e.place}</p><p class="addr">${e.addr}</p><p class="time caps">${e.time}</p><p class="date num">${e.date}</p><p class="lunar">(${e.lunar})</p>
@@ -393,7 +396,7 @@ function render(){
   document.documentElement.classList.toggle('gai',st.side==='gai');
   $('bTrai').setAttribute('aria-pressed',st.side==='trai');$('bGai').setAttribute('aria-pressed',st.side==='gai');
   document.querySelectorAll('.half').forEach((h,i)=>h.innerHTML=seal(i));
-  $('stdDate').textContent=d.std;$('toName').textContent=st.guest;$('lNames').textContent=d.a+' & '+d.b;
+  $('stdDate').textContent=d.std;$('toName').textContent=st.guest;$('lNames').textContent=d.a+' & '+d.b;$('lDate').textContent=d.when.split(' · ')[0]+' · '+d.std.replace(/ /g,'');
   $('heroLe').textContent=d.leName;$('hA').textContent=d.a;$('hB').textContent=d.b;
   $('bigDate').innerHTML=d.big.map(x=>`<span>${x}</span>`).join('');
   $('heroDate').textContent=d.le.date;$('heroWhen').textContent=d.when;
