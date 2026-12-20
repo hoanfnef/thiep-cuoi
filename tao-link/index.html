@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo link mời cưới</title>
+<meta name="claude:search" content="Công cụ tạo link thiệp cưới online cho từng khách. Dán danh sách tên khách, chọn nhà trai hoặc nhà gái, trang tạo link riêng có gói sẵn tên khách và nội dung chuyển khoản, kèm lời mời để chép gửi qua Zalo. Còn gọi là guest link generator, personalized invitation links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:wght@400;600&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5EEE3,#12271d);--card:light-dark(#FDFAF5,#1a3528);--ink:light-dark(#1d2a23,#efe8dc);--soft:light-dark(#5f6f66,#a9b8ae);--g:light-dark(#1F4A36,#9fd0b8);--r:light-dark(#8E1F2F,#f0a0ad);--line:light-dark(#e2d8c6,#2c4a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:#1F4A36;color:#F5EEE3;padding:28px max(5vw,16px) 24px}
+header h1{font:400 clamp(40px,9vw,52px)/1.05 "Alex Brush",cursive;margin:0}
+header p{margin:6px 0 0;opacity:.85;max-width:60ch}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 64px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h2{font:600 20px/1.2 "Playfair Display",serif;margin:0 0 12px}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft);margin-bottom:14px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:190px;resize:vertical;line-height:1.5}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);color:var(--card);border-color:var(--g)}
+.hint{font-size:13px;color:var(--soft);margin:-6px 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar .n{margin-right:auto;color:var(--soft);font-size:14px}
+.btn{font:inherit;font-size:14px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--g);background:transparent;color:var(--g);cursor:pointer}
+.btn.fill{background:var(--g);color:var(--card)}
+.list{display:grid;gap:10px}
+.row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.row .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.row b{font:400 26px/1.1 "Alex Brush",cursive;color:var(--r)}
+.row .side{font-size:12px;border-radius:999px;padding:1px 8px;background:var(--bg);color:var(--soft)}
+.row .ck{font-size:13px;color:var(--soft)}
+.row .ck.warn{color:var(--r)}
+.row a{font-size:13px;color:var(--g);overflow-wrap:anywhere}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.row .acts .btn{min-height:40px;font-size:13px;padding:6px 14px}
+.empty{color:var(--soft);font-style:italic}
+.note{font-size:13px;color:var(--soft)}
+code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tạo link mời</h1>
+  <p>Dán danh sách khách, mỗi người nhận một link thiệp riêng có sẵn tên và nội dung chuyển khoản.</p>
+</header>
+<main>
+  <section>
+    <h2>Thông tin</h2>
+    <label for="base">Địa chỉ thiệp trên GitHub Pages
+      <input id="base" value="" autocomplete="off" inputmode="url"></label>
+    <div class="seg" role="group" aria-label="Thiệp của bên nào">
+      <button type="button" id="sTrai" aria-pressed="true">Nhà trai</button>
+      <button type="button" id="sGai" aria-pressed="false">Nhà gái</button>
+    </div>
+    <label for="list">Danh sách khách, mỗi dòng một người
+      <textarea id="list" spellcheck="false">Chú Minh và gia đình
+Cô Lan | Co Lan chuc mung
+Anh Tuấn và chị Hà
+gai: Bác Tư và gia đình</textarea></label>
+    <p class="hint">Muốn đặt nội dung chuyển khoản riêng thì thêm <code>|</code> rồi gõ nội dung. Dòng bắt đầu bằng <code>gai:</code> hoặc <code>trai:</code> sẽ theo bên đó, bất kể nút ở trên. Dán thẳng 2 cột từ Excel cũng được.</p>
+    <label for="memo">Nội dung chuyển khoản mặc định ({ten} là tên khách)
+      <input id="memo" value="{ten} mung cuoi" autocomplete="off"></label>
+    <label for="msg">Lời mời gửi kèm link ({ten}, {link})
+      <textarea id="msg" style="min-height:110px">Thân gửi {ten}, Hoàn và Uyên trân trọng mời {ten} đến chung vui trong ngày cưới của tụi mình. Thiệp mời ở đây nhé: {link}</textarea></label>
+    <p class="note">Danh sách được giữ lại trên trình duyệt này để lần sau mở ra vẫn còn.</p>
+  </section>
+  <section>
+    <div class="bar"><span class="n" id="count"></span>
+      <button class="btn" type="button" id="cpAll">Chép tất cả cho Excel</button></div>
+    <div class="list" id="out"></div>
+  </section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const KEY='hu-taolink-v1';
+let side='trai';
+// encoding shared with the invitation: "t|Tên khách|NOI DUNG" -> UTF-8 -> base64url, in ?m=
+const enc=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const short=s=>s.replace(/^(chú|cô|anh|chị|em|bác|ông|bà|cậu|mợ|dì|dượng|thím)\s+/i,'').replace(/\s+(và|&).*$/i,'');
+let rows=[];
+function parse(){
+  const base=$('base').value.trim()||'./';
+  return $('list').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    let sd=side,m=l.match(/^(gai|trai)\s*:\s*/i);if(m){sd=m[1].toLowerCase();l=l.slice(m[0].length)}
+    const [name,own]=l.split(/\s*[|\t]\s*/);
+    const ck=plain(own||$('memo').value.replace('{ten}',short(name||''))).slice(0,25);
+    const raw=plain(own||$('memo').value.replace('{ten}',short(name||'')));
+    const link=base+(base.includes('?')?'&':'?')+'m='+enc((sd==='gai'?'g':'t')+'|'+name+'|'+ck);
+    return {name,sd,ck,cut:raw.length>25,link};
+  });
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){
+  rows=parse();
+  $('count').textContent=rows.length+' khách';
+  $('out').innerHTML=rows.length?rows.map((r,i)=>`<div class="row">
+    <div class="top"><b>${esc(r.name)}</b><span class="side">${r.sd==='gai'?'Nhà gái':'Nhà trai'}</span></div>
+    <span class="ck${r.cut?' warn':''}">Chuyển khoản: ${esc(r.ck)}${r.cut?' (đã cắt còn 25 ký tự)':''}</span>
+    <a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.link)}</a>
+    <div class="acts"><button class="btn fill" type="button" data-i="${i}" data-k="msg">Chép lời mời</button><button class="btn" type="button" data-i="${i}" data-k="link">Chép link</button></div></div>`).join(''):'<p class="empty">Dán tên khách vào ô bên trái, link sẽ hiện ở đây.</p>';
+  try{localStorage.setItem(KEY,JSON.stringify({b:$('base').value,l:$('list').value,m:$('memo').value,g:$('msg').value,s:side}))}catch(e){}
+}
+const text=r=>$('msg').value.replaceAll('{ten}',r.name).replaceAll('{link}',r.link);
+async function copy(btn,s){const o=btn.textContent;try{await navigator.clipboard.writeText(s);btn.textContent='Đã chép'}catch(e){btn.textContent='Không chép được'}setTimeout(()=>btn.textContent=o,1500)}
+$('out').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const r=rows[+b.dataset.i];copy(b,b.dataset.k==='link'?r.link:text(r))});
+$('cpAll').addEventListener('click',e=>copy(e.currentTarget,['Tên khách\tBên\tNội dung CK\tLink\tLời mời',...rows.map(r=>[r.name,r.sd==='gai'?'Nhà gái':'Nhà trai',r.ck,r.link,text(r)].join('\t'))].join('\n')));
+const setSide=s=>{side=s;$('sTrai').setAttribute('aria-pressed',s==='trai');$('sGai').setAttribute('aria-pressed',s==='gai');draw()};
+$('sTrai').addEventListener('click',()=>setSide('trai'));$('sGai').addEventListener('click',()=>setSide('gai'));
+['base','list','memo','msg'].forEach(i=>$(i).addEventListener('input',draw));
+if(!$('base').value)$('base').value=location.protocol.startsWith('http')&&!/claude/.test(location.host)?new URL('../',location.href).href:'https://ten-ban.github.io/thiep-cuoi/';
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){$('base').value=d.b;$('list').value=d.l;$('memo').value=d.m;$('msg').value=d.g;side=d.s||'trai'}}catch(e){}
+setSide(side);
+addEventListener('claude:export',e=>e.detail.setRows('#out',rows.map(r=>({'Tên khách':r.name,'Bên':r.sd==='gai'?'Nhà gái':'Nhà trai','Nội dung CK':r.ck,'Link':r.link}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
