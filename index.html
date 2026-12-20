@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thiệp cưới Hoàn Uyên</title>
-<meta name="claude:search" content="Bản mẫu thiệp cưới online cho Hoàn và Uyên. Khách chạm tem sáp hình oval để mở phong bì có tên mình, xem album ảnh cưới, thư mời với lễ ở tư gia và tiệc ở nhà hàng, đếm ngược, nút chỉ đường, và hộp mừng cưới có mã QR. Tông đỏ đô, kem và nhũ vàng cho nhà trai, trắng và hồng phấn cho nhà gái. Còn gọi là wedding invitation website, thiệp mời điện tử.">
+<meta name="claude:search" content="Thiệp cưới online cho Hoàn và Uyên. Khách chạm tem sáp hình oval để mở phong bì có tên mình, xem album ảnh cưới, thư mời với lễ ở tư gia và tiệc ở nhà hàng, đếm ngược, nút chỉ đường, và hộp mừng cưới có mã QR lưu được. Tông đỏ đô, kem và nhũ vàng cho nhà trai, hồng phấn cho nhà gái. Còn gọi là wedding invitation website, thiệp mời điện tử.">
 <meta property="og:title" content="Hoàn & Uyên · Thiệp mời cưới">
 <meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi.">
 <meta property="og:type" content="website">
@@ -12,11 +12,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;900&display=swap" rel="stylesheet">
 <style>
-:root{--page:#9E2B3A;--page2:#6E1726;--paper:#F4F1E6;--paper2:#E9E3D2;--ink:#7B1E2E;--soft:#8a6a63;--gold:#B9975B;--wax:#7B1E2E;--wax2:#4f0f1a;--waxt:#f3d9b0;--rose:#C23B4B;color-scheme:light}
-:root.gai{--page:#F3D9DF;--page2:#E7BFC9;--paper:#FBFAF7;--paper2:#F1E9E6;--ink:#7A2238;--soft:#8f7378;--gold:#C98E9F;--wax:#E3A3B4;--wax2:#b86c82;--waxt:#fff6f8;--rose:#E9AFC0}
+/* ===== palettes: nhà trai = đỏ, nhà gái = hồng ===== */
+:root{
+  --bg1:#A8323F;--bg2:#7A1C29;--bg3:#4A0E18;          /* cover background */
+  --paper:#F6EFE3;--paper2:#EADFCB;--paper3:#DDCFB4;  /* envelope + light sections */
+  --sec:#FBF6EE;                                      /* light section bg */
+  --ink:#7B1E2E;--soft:#8C6A62;--gold:#C2A062;--rose:#B8323F;--faint:#EBD9CF;
+  --wax:#8E1F2F;--wax2:#56101C;--waxt:#F6DFB7;
+  --liner:#8E1F2F;--linerp:#C2A062;
+  --on:#FBF2E6;color-scheme:light}
+:root.gai{
+  --bg1:#FCEEF1;--bg2:#F3CDD7;--bg3:#E2A6B7;
+  --paper:#FFF8F9;--paper2:#F8E4EA;--paper3:#EFCBD6;
+  --sec:#FFF6F8;
+  --ink:#A3405F;--soft:#B07C8D;--gold:#D9A0B0;--rose:#E8A9BB;--faint:#F7DCE4;
+  --wax:#E39AAF;--wax2:#B4607A;--waxt:#FFF4F7;
+  --liner:#F1BFCD;--linerp:#FFFFFF;
+  --on:#A3405F}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:64px;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none;width:0;height:0}
+body{margin:0;background:var(--sec);color:var(--ink);font:15px/1.6 Montserrat,system-ui,sans-serif;overflow-x:hidden}
+body:not(.done){overflow:hidden;height:100dvh}
 p,b{text-wrap:balance}
 .script{font-family:"Alex Brush","Great Vibes",cursive;font-weight:400}
 .num{font-family:"Playfair Display",Georgia,serif;font-weight:900}
@@ -24,80 +41,104 @@ p,b{text-wrap:balance}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-/* ---------- envelope screen ---------- */
-#cover{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(130% 90% at 50% 20%,var(--page) 0%,var(--page2) 100%);transition:opacity .9s .1s,visibility 0s 1s;overflow:hidden}
-#cover::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.2'%3E%3Cpath d='M80 40c10-18 34-14 30 6-3 14-30 22-30 22s-27-8-30-22c-4-20 20-24 30-6z'/%3E%3Cpath d='M80 68v40M80 90c-12-6-22-2-26 6M80 96c12-6 22-2 26 6'/%3E%3C/g%3E%3C/svg%3E") repeat;opacity:1}
-:root.gai #cover::before{filter:invert(1);opacity:.6}
+/* ===== cover ===== */
+#cover{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:28px 18px;overflow:hidden;
+  background:radial-gradient(120% 85% at 50% 38%,var(--bg1) 0%,var(--bg2) 58%,var(--bg3) 100%);transition:opacity .9s .1s,visibility 0s 1s}
+#cover::before{content:"";position:absolute;inset:0;opacity:.16;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23E9CE94' stroke-width='1'%3E%3Cpath d='M30 22c4-7 13-5 11 2-1 5-11 8-11 8s-10-3-11-8c-2-7 7-9 11-2z'/%3E%3Cpath d='M30 32v12M30 38c-4-3-8-1-9 2M30 40c4-3 8-1 9 2'/%3E%3Ccircle cx='90' cy='84' r='2'/%3E%3Cpath d='M90 76v-4M90 92v4M82 84h-4M98 84h4'/%3E%3C/g%3E%3C/svg%3E")}
+:root.gai #cover::before{opacity:.5;filter:hue-rotate(300deg) saturate(.8)}
+#cover::after{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--gold) 65%,transparent);border-radius:22px;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px color-mix(in srgb,var(--gold) 35%,transparent);pointer-events:none}
 .done #cover{opacity:0;visibility:hidden}
-.stage{position:relative;width:min(92vw,430px);display:grid;justify-items:center;gap:14px}
-.std{font-size:clamp(38px,11vw,52px);line-height:1;color:var(--gold);margin:0;text-shadow:0 1px 0 rgba(0,0,0,.12)}
-:root.gai .std{color:var(--ink)}
-.std-d{margin:-4px 0 6px;color:var(--paper);letter-spacing:.32em;font-size:13px}
-:root.gai .std-d{color:var(--ink)}
-.env{position:relative;width:100%;aspect-ratio:10/8;perspective:1400px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.3))}
+.stage{position:relative;z-index:1;width:min(90vw,440px);display:grid;justify-items:center;gap:12px}
+.std{font-size:clamp(40px,11vw,56px);line-height:1;color:var(--gold);margin:0;text-shadow:0 2px 6px rgba(0,0,0,.18)}
+:root.gai .std{color:var(--ink);text-shadow:none}
+.std-d{margin:-2px 0 8px;color:var(--on);letter-spacing:.3em;font-size:13px}
+/* envelope */
+.env{position:relative;width:100%;aspect-ratio:10/8;perspective:1500px}
 .env>*{position:absolute;inset:0}
-.back{background:var(--paper2);border-radius:6px}
-.letter{inset:5% 5% 7%;background:var(--paper);border-radius:4px;display:flex;flex-direction:column;align-items:center;padding:8% 6%;text-align:center;transition:transform 1s cubic-bezier(.3,.7,.2,1) 1.1s;z-index:2;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+.shadow{inset:auto 4% -6% 4%;height:14%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.38),transparent 70%);filter:blur(6px)}
+.back{border-radius:8px;background:var(--liner);overflow:hidden}
+.back::before{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(45deg,var(--linerp) 0 1px,transparent 1px 10px),repeating-linear-gradient(-45deg,var(--linerp) 0 1px,transparent 1px 10px)}
+.letter{inset:4% 5% 6%;background:var(--sec);border-radius:4px;display:flex;flex-direction:column;align-items:center;padding:9% 6%;text-align:center;transition:transform 1s cubic-bezier(.3,.7,.2,1) 1.1s;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.letter::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:2px;opacity:.6}
 .letter p{margin:0}
-.letter .l2{font-size:clamp(36px,10vw,46px);line-height:1}
-.letter .l1{font-size:11px;color:var(--soft)}
-.pocket{z-index:3;background:var(--paper);border-radius:0 0 6px 6px;clip-path:polygon(0 0,50% 44%,100% 0,100% 100%,0 100%)}
-.pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(0,0,0,.05),transparent 38%),linear-gradient(205deg,rgba(0,0,0,.05),transparent 38%)}
-.to{position:absolute;z-index:4;inset:auto 0 5% 0;text-align:center;pointer-events:none;transition:opacity .3s}
-.to small{display:block;font-size:11px;letter-spacing:.12em;color:var(--soft);font-weight:500}
-.to b{display:block;font-weight:400;font-size:clamp(26px,7.6vw,34px);line-height:1.2;padding:0 6%;border-bottom:1px dotted var(--soft);margin:0 12%}
-.flap{z-index:5;height:50%;transform-origin:50% 0;background:linear-gradient(180deg,var(--paper2),var(--paper));clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0;transition:transform .75s cubic-bezier(.5,0,.3,1) .45s,z-index 0s .8s}
-.seal{z-index:6;inset:auto;left:50%;top:48%;width:23%;aspect-ratio:3/4;transform:translate(-50%,-52%);border:0;padding:0;background:none;border-radius:50%}
+.letter .l2{font-size:clamp(36px,10vw,48px);line-height:1}
+.letter .l1{font-size:10.5px;color:var(--soft);font-weight:500}
+.pocket{z-index:3;width:100%;height:100%;filter:drop-shadow(0 -1px 1px rgba(0,0,0,.06))}
+.grain{z-index:4;pointer-events:none;border-radius:8px;mix-blend-mode:multiply;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.to{position:absolute;z-index:5;inset:auto 0 6% 0;text-align:center;pointer-events:none;transition:opacity .3s}
+.to small{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--soft);font-weight:500}
+.to b{display:block;font-weight:400;font-size:clamp(22px,6.6vw,34px);white-space:nowrap;line-height:1.25;color:var(--ink);padding:0 6%;border-bottom:1px dotted var(--soft);margin:0 14%}
+.flap{z-index:6;height:56%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,0,.3,1) .45s,z-index 0s .85s}
+.flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;overflow:visible}
+.flap .f{filter:drop-shadow(0 3px 3px rgba(0,0,0,.16))}
+.flap .l{transform:rotateX(180deg)}
+.seal{z-index:7;inset:auto;left:50%;top:50%;width:25%;aspect-ratio:3/4;transform:translate(-50%,-50%);border:0;padding:0;background:none;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.seal::before{content:"";position:absolute;inset:-6%;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 70%,transparent);animation:glow 2.4s ease-out infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 55%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
 .half{position:absolute;inset:0;transition:transform .7s cubic-bezier(.4,0,.6,1),opacity .6s}
-.half.l{clip-path:polygon(0 0,52% 0,45% 28%,56% 50%,46% 74%,52% 100%,0 100%)}
-.half.r{clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,46% 74%,56% 50%,45% 28%)}
-.half svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
-.pulse{position:absolute;inset:-9% -12%;border-radius:50%;border:1.5px solid var(--gold);opacity:0;animation:p 2.4s ease-out infinite}
-@keyframes p{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.22);opacity:0}}
-.hint{margin:6px 0 0;color:var(--paper);font-style:italic;font-size:14px;opacity:.9;transition:opacity .3s}
-:root.gai .hint{color:var(--ink)}
-.open .pulse{display:none}
-.open .half.l{transform:translate(-45%,70%) rotate(-28deg);opacity:0}
-.open .half.r{transform:translate(45%,80%) rotate(24deg);opacity:0}
+.half.a{clip-path:polygon(0 0,52% 0,45% 28%,56% 50%,46% 74%,52% 100%,0 100%)}
+.half.b{clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,46% 74%,56% 50%,45% 28%)}
+.half.w{clip-path:none;z-index:2}
+.open .half.w{opacity:0;transition:none}
+.half svg{width:100%;height:100%;display:block;overflow:visible}
+.hint{margin:8px 0 0;color:var(--on);font-style:italic;font-size:14px;opacity:.9;transition:opacity .3s}
+.open .seal::before{display:none}
+.open .half.a{transform:translate(-45%,70%) rotate(-28deg);opacity:0}
+.open .half.b{transform:translate(45%,80%) rotate(24deg);opacity:0}
 .open .flap{transform:rotateX(180deg);z-index:1}
-.open .letter{transform:translateY(-55%)}
+.open .letter{transform:translateY(-56%)}
 .open .to,.open .hint{opacity:0}
 
-/* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--paper2);display:flex;justify-content:center;gap:4px;padding:8px 12px}
+/* ===== nav ===== */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--sec) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--faint);display:flex;justify-content:center;gap:4px;padding:8px 12px}
 nav a{flex:1;max-width:150px;text-align:center;text-decoration:none;color:var(--soft);font-size:13px;font-weight:500;padding:10px 6px;border-radius:999px;min-height:44px;display:flex;align-items:center;justify-content:center}
-nav a.on{background:var(--ink);color:var(--paper)}
+nav a.on{background:var(--ink);color:var(--sec)}
 
-/* ---------- sections ---------- */
+/* ===== sections ===== */
 section{padding:48px max(5vw,18px)}
 .wrap{max-width:520px;margin:0 auto;text-align:center}
-.hero{padding-top:36px;padding-bottom:12px}
-.hero .names{font-size:clamp(64px,19vw,92px);line-height:.95;margin:0}
-.hero .names i{font-family:"Playfair Display",serif;font-style:normal;font-size:.34em;color:var(--gold);display:block;margin:.1em 0}
-.hero .d{font-size:clamp(22px,6vw,28px);letter-spacing:.14em;margin:.4em 0 0}
 h2{font:400 clamp(40px,11vw,54px)/1 "Alex Brush",cursive;margin:0 0 6px}
 .sub{color:var(--soft);font-size:13px;margin:0 0 22px}
+/* hero: oval tag logo over big faint date */
+.hero{padding:30px 18px 10px;overflow:hidden;text-align:center}
+.hero .stack{position:relative;width:min(100%,400px);margin:0 auto;aspect-ratio:3/4;display:grid;place-items:center}
+.bigdate{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;font-size:clamp(104px,32vw,150px);line-height:.9;color:color-mix(in srgb,var(--rose) 22%,var(--paper));user-select:none}
+.bigdate span:nth-child(odd){align-self:flex-start}
+.bigdate span:nth-child(even){align-self:flex-end}
+.tag{position:relative;width:62%;aspect-ratio:3/4;border-radius:50%;background:var(--sec);border:3px solid var(--ink);box-shadow:0 18px 40px color-mix(in srgb,var(--ink) 18%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tag::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid var(--gold)}
+.tag .t1{font-size:11px;letter-spacing:.18em;color:var(--soft);margin:0 0 4px;font-weight:500}
+.tag .nm{font-size:clamp(52px,15vw,72px);line-height:.95;margin:0}
+.tag .amp{font-family:"Playfair Display",serif;font-size:22px;color:var(--gold);margin:2px 0}
+.tag .ht{color:var(--rose);margin:6px 0 0;font-size:16px}
+.sprig{position:absolute;width:26%;top:50%;color:var(--gold)}
+.sprig.l{left:-2%;transform:translateY(-50%) rotate(-12deg)}
+.sprig.r{right:-2%;transform:translateY(-50%) scaleX(-1) rotate(-12deg)}
+.hero .d{font-size:clamp(22px,6vw,28px);letter-spacing:.14em;margin:18px 0 0}
+.hero .w{font-size:12px;color:var(--soft);margin:2px 0 0;letter-spacing:.08em}
 /* album */
+#album{background:var(--sec)}
 .cover-photo{aspect-ratio:4/5;border-radius:200px 200px 14px 14px;overflow:hidden;margin:0 auto 14px;max-width:420px}
-.ph{width:100%;height:100%;display:grid;place-items:center;position:relative;color:rgba(255,255,255,.9);font-size:13px;letter-spacing:.08em;background:linear-gradient(160deg,var(--rose),var(--ink))}
-.ph:nth-child(3n+2){background:linear-gradient(160deg,var(--gold),var(--ink))}
-.ph:nth-child(3n){background:linear-gradient(160deg,var(--soft),var(--ink))}
+.ph{width:100%;height:100%;position:relative;background:linear-gradient(160deg,var(--rose),var(--ink))}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph img:not([src]),.ph img[src=""]{display:none}
-.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.ph img:not([src]){display:none}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none}
 .strip>button{flex:0 0 62%;max-width:280px;aspect-ratio:3/4;scroll-snap-align:center;border:0;padding:0;border-radius:12px;overflow:hidden}
-.strip>button.w{flex-basis:86%;max-width:400px;aspect-ratio:4/3}
-.snav{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.snav{display:flex;justify-content:center;gap:10px;margin-top:12px}
 .round{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:18px}
 .next{display:inline-flex;align-items:center;gap:6px;margin-top:26px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--ink);border-radius:999px;padding:10px 20px;min-height:44px;background:transparent}
+.small{font-size:12px;color:var(--soft)}
 /* invitation */
-#thu-moi{background:var(--rose)}
-:root.gai #thu-moi{background:var(--page)}
-.arch{background:var(--paper);border-radius:240px 240px 12px 12px;padding:clamp(96px,30vw,150px) 22px 34px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+#thu-moi{background:radial-gradient(120% 80% at 50% 0%,var(--bg1),var(--bg2))}
+:root.gai #thu-moi{background:radial-gradient(120% 80% at 50% 0%,var(--bg1),var(--bg2))}
+.arch{background:var(--sec);border-radius:240px 240px 12px 12px;padding:clamp(96px,30vw,150px) 20px 34px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.18)}
 .arch::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:232px 232px 8px 8px;pointer-events:none}
-.par{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;line-height:1.5;margin-bottom:18px}
-.par b{display:block;font-weight:600}
-.par small{color:var(--soft);font-size:11px}
+.arch .wi{position:absolute;left:0;right:0;top:clamp(34px,11vw,56px);margin:0;font-size:clamp(30px,9vw,40px);color:var(--gold)}
+:root.gai .arch .wi{color:var(--rose)}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:2px;font-size:clamp(10.5px,3vw,12.5px);line-height:1.45;margin-bottom:18px;align-items:start}
+.par .lb{font-size:10.5px;letter-spacing:.14em;color:var(--soft);margin-bottom:2px}
+.par .nm{font-weight:600;white-space:nowrap}
+.par .ad{color:var(--soft);font-size:clamp(10px,2.8vw,11.5px);margin-top:4px}
 .k{margin:0;font-size:12.5px;font-weight:500}
 .kg{font-size:clamp(30px,8.5vw,40px);line-height:1.2;margin:.15em 0 .25em}
 .cn{font-size:clamp(34px,10vw,48px);line-height:1.05;margin:.15em 0}
@@ -107,8 +148,9 @@ h2{font:400 clamp(40px,11vw,54px)/1 "Alex Brush",cursive;margin:0 0 6px}
 .cd div{border-top:1px solid var(--gold);padding-top:6px}
 .cd b{display:block;font-size:clamp(26px,8vw,34px);line-height:1.1}
 .cd span{font-size:11px;color:var(--soft)}
-.ev{margin-top:26px;padding-top:22px;border-top:1px solid var(--paper2)}
-.ev .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--gold);margin-bottom:4px}
+.ev{margin-top:26px;padding-top:22px;border-top:1px solid var(--faint)}
+.ev .tg{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--gold);margin-bottom:4px}
+:root.gai .ev .tg{color:var(--rose)}
 .ev .at{font-size:12.5px;font-weight:500;margin:0}
 .ev .place{font-size:clamp(34px,10vw,44px);line-height:1.1;margin:.1em 0}
 .ev .addr{font-size:13px;margin:0 0 8px}
@@ -116,26 +158,28 @@ h2{font:400 clamp(40px,11vw,54px)/1 "Alex Brush",cursive;margin:0 0 6px}
 .ev .date{font-size:clamp(34px,10vw,44px);line-height:1.1;margin:.05em 0}
 .ev .lunar{font-size:12px;font-style:italic;color:var(--soft);margin:0}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
-.btn{font-size:13.5px;font-weight:500;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn.fill{background:var(--ink);color:var(--paper)}
+.btn{font-size:13.5px;font-weight:500;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.fill{background:var(--ink);color:var(--sec)}
+.btn.light{border-color:var(--on);color:var(--on)}
 .end{margin-top:26px;font-size:12.5px;font-weight:500}
 .sign{font-size:clamp(28px,8vw,38px);margin:.2em 0 0}
 /* gift */
-.gift{max-width:420px;margin:0 auto;border:1px solid var(--paper2);border-radius:18px;padding:26px 20px;background:color-mix(in srgb,var(--paper2) 30%,var(--paper))}
+#mung-cuoi{background:var(--sec)}
+.gift{max-width:420px;margin:0 auto;border:1px solid var(--faint);border-radius:18px;padding:26px 20px;background:color-mix(in srgb,var(--faint) 35%,var(--sec))}
 .gift p{margin:.2em 0}
 .qrbox{display:none;margin-top:16px}
 .qrbox.show{display:block}
-.qr{width:220px;margin:6px auto;background:#fff;padding:12px;border-radius:14px;border:1px solid var(--paper2)}
-.qr img{width:100%;height:auto;display:block;image-rendering:pixelated}
-.acc{font-size:20px;font-weight:600;letter-spacing:.06em}
+.qr{width:230px;margin:6px auto;background:#fff;padding:12px;border-radius:14px;border:1px solid var(--faint)}
+.qr img{width:100%;height:auto;display:block}
+.acc{font-size:19px;font-weight:600;letter-spacing:.06em}
 .memo{font-weight:600}
-.small{font-size:12px;color:var(--soft)}
+dialog{padding:0;border:0;background:transparent;max-width:96vw;max-height:92vh}
+dialog img{max-width:96vw;max-height:84vh;display:block;border-radius:10px}
 dialog::backdrop{background:rgba(20,8,10,.85)}
-footer{padding:40px 18px 120px;text-align:center;color:var(--soft);font-size:12px}
-/* music */
-#music{position:fixed;right:14px;bottom:14px;z-index:12;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:none;font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+footer{padding:40px 18px 110px;text-align:center;color:var(--soft);font-size:12px;background:var(--sec)}
+#music{position:fixed;right:14px;bottom:14px;z-index:12;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--sec);display:none;font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .done #music.has{display:block}
-/* demo panel */
+/* owner preview panel (hidden on guest links) */
 details.demo{position:fixed;left:12px;bottom:12px;z-index:40;width:min(calc(100% - 84px),400px);background:rgba(18,18,18,.88);color:#f5eee3;border-radius:14px;font:14px/1.5 system-ui,sans-serif;backdrop-filter:blur(6px)}
 details.demo summary{cursor:pointer;padding:12px 14px;min-height:44px;list-style:none}
 details.demo summary::-webkit-details-marker{display:none}
@@ -145,25 +189,44 @@ details.demo summary::-webkit-details-marker{display:none}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;min-height:44px;border-radius:8px;border:1px solid #555;background:#111;color:#fff}
 .seg button[aria-pressed=true]{background:#f5eee3;color:#111}
-@media (min-width:760px){.wrap{max-width:600px}.strip>button{flex-basis:44%}.hero .names{font-size:110px}}
-@media (min-width:1100px){.wrap{max-width:640px}.stage{width:min(60vw,520px)}}
-@media (max-width:360px){.par{grid-template-columns:1fr}.cd b{font-size:24px}nav a{font-size:12px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}*{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (min-width:760px){.wrap{max-width:600px}.strip>button{flex-basis:44%}}
+@media (min-width:1100px){.wrap{max-width:640px}.stage{width:min(56vw,520px)}}
+@media (max-width:360px){.cd b{font-size:24px}nav a{font-size:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seal::before{animation:none}*{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
+<!-- shared gradients for the envelope -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--paper2)"/><stop offset="1" stop-color="var(--paper)"/></linearGradient>
+  <linearGradient id="gR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="var(--paper2)"/><stop offset="1" stop-color="var(--paper)"/></linearGradient>
+  <linearGradient id="gB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--paper)"/><stop offset="1" stop-color="var(--paper2)"/></linearGradient>
+  <linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--paper2)"/><stop offset="1" stop-color="var(--paper)"/></linearGradient>
+  <pattern id="pLin" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="var(--liner)"/><circle cx="3" cy="3" r=".7" fill="var(--linerp)" fill-opacity=".55"/></pattern>
+</defs></svg>
+
 <div id="cover">
   <div class="stage">
     <p class="std script">Save the Date</p>
     <p class="std-d num" id="stdDate">23 . 01 . 2027</p>
     <div class="env">
+      <div class="shadow"></div>
       <div class="back"></div>
       <div class="letter"><p class="l1 caps">Trân trọng kính mời</p><p class="l2 script" id="lNames">Hoàn &amp; Uyên</p></div>
-      <div class="pocket"></div>
+      <svg class="pocket" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 2Q0 0 2 0L50 45 2 80Q0 80 0 78Z" fill="url(#gL)"/>
+        <path d="M100 2Q100 0 98 0L50 45 98 80Q100 80 100 78Z" fill="url(#gR)"/>
+        <path d="M0 78L45 40Q50 36 55 40L100 78Q100 80 98 80H2Q0 80 0 78Z" fill="url(#gB)"/>
+        <path d="M0 78L45 40Q50 36 55 40L100 78" fill="none" stroke="#000" stroke-opacity=".08" stroke-width=".35"/>
+      </svg>
+      <div class="grain"></div>
       <div class="to"><small>TRÂN TRỌNG KÍNH MỜI</small><b class="script" id="toName">Quý khách</b></div>
-      <div class="flap"></div>
+      <div class="flap">
+        <svg class="f" viewBox="0 0 100 44.8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q0 0 2 0H98Q100 0 100 2L55 42Q50 46 45 42Z" fill="url(#gF)"/><path d="M1.5 2.5L45.6 41.2Q50 44.6 54.4 41.2L98.5 2.5" fill="none" stroke="var(--gold)" stroke-width=".35" stroke-opacity=".9"/></svg>
+        <svg class="l" viewBox="0 0 100 44.8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q0 0 2 0H98Q100 0 100 2L55 42Q50 46 45 42Z" fill="url(#pLin)"/><path d="M4 3H96L54 40Q50 43 46 40Z" fill="none" stroke="var(--linerp)" stroke-opacity=".6" stroke-width=".3"/></svg>
+      </div>
       <button class="seal" id="seal" type="button" aria-label="Chạm vào tem để mở thiệp">
-        <span class="pulse"></span><span class="half l"></span><span class="half r"></span>
+        <span class="half a"></span><span class="half b"></span><span class="half w"></span>
       </button>
     </div>
     <p class="hint">Chạm vào tem để mở thiệp</p>
@@ -176,21 +239,30 @@ details.demo summary::-webkit-details-marker{display:none}
   <a href="#mung-cuoi" data-s="mung-cuoi">Mừng cưới</a>
 </nav>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="names script" id="heroNames"></p>
-    <p class="d num" id="heroDate"></p>
+<section class="hero" id="top">
+  <div class="stack">
+    <div class="bigdate num" id="bigDate" aria-hidden="true"></div>
+    <svg class="sprig l" viewBox="0 0 60 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M40 118C30 90 28 60 38 4"/><path d="M33 88c-10-4-16-12-17-22 9 3 15 11 17 22zM31 64c-9-5-13-13-13-22 8 4 13 12 13 22zM33 40c-7-6-9-14-8-22 7 5 9 13 8 22zM36 72c8-6 15-8 21-6-4 6-12 9-21 6zM37 46c7-6 13-9 19-8-3 6-10 10-19 8z"/></g></svg>
+    <svg class="sprig r" viewBox="0 0 60 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M40 118C30 90 28 60 38 4"/><path d="M33 88c-10-4-16-12-17-22 9 3 15 11 17 22zM31 64c-9-5-13-13-13-22 8 4 13 12 13 22zM33 40c-7-6-9-14-8-22 7 5 9 13 8 22zM36 72c8-6 15-8 21-6-4 6-12 9-21 6zM37 46c7-6 13-9 19-8-3 6-10 10-19 8z"/></g></svg>
+    <div class="tag">
+      <p class="t1 caps" id="heroLe">Lễ Tân Hôn</p>
+      <p class="nm script" id="hA">Hoàn</p>
+      <p class="amp">&amp;</p>
+      <p class="nm script" id="hB">Uyên</p>
+      <p class="ht" aria-hidden="true">♥</p>
+    </div>
   </div>
+  <p class="d num" id="heroDate"></p>
+  <p class="w caps" id="heroWhen"></p>
 </section>
 
 <section id="album">
   <div class="wrap">
     <h2>Album</h2>
     <p class="sub">Những khoảnh khắc của tụi mình</p>
-    <div class="cover-photo"><div class="ph"><img id="coverImg" alt="Ảnh bìa cưới" loading="lazy"></div></div>
+    <div class="cover-photo"><div class="ph"><img id="coverImg" alt="Ảnh bìa cưới"></div></div>
     <div class="strip" id="strip"></div>
     <div class="snav"><button class="round" type="button" id="prev" aria-label="Ảnh trước">‹</button><button class="round" type="button" id="nextP" aria-label="Ảnh sau">›</button></div>
-    <p class="small" style="margin-top:10px">Ảnh mẫu, sẽ thay bằng ảnh cưới thật</p>
     <a class="next" href="#thu-moi">Xem thư mời ↓</a>
   </div>
 </section>
@@ -198,7 +270,7 @@ details.demo summary::-webkit-details-marker{display:none}
 <section id="thu-moi">
   <div class="wrap">
     <article class="arch">
-      <p class="script" style="position:absolute;left:0;right:0;top:clamp(34px,11vw,56px);margin:0;font-size:clamp(30px,9vw,40px);color:var(--gold)">Wedding Invitation</p>
+      <p class="wi script">Wedding Invitation</p>
       <div class="par" id="par"></div>
       <p class="k caps">Trân trọng báo tin</p>
       <p class="k caps"><b id="leName">Lễ Tân Hôn</b> của con chúng tôi</p>
@@ -207,15 +279,13 @@ details.demo summary::-webkit-details-marker{display:none}
       <p class="cn script" id="n2"></p>
       <div class="cd" id="cd"></div>
       <p class="small">còn lại đến ngày vui</p>
-
       <div class="ev" id="le"></div>
       <a class="next" href="#tiec" style="margin-top:18px">Phần tiệc ở nhà hàng ↓</a>
       <div class="ev" id="tiec"></div>
-
       <p class="end caps">Sự hiện diện của quý khách<br>là niềm vinh hạnh cho gia đình chúng tôi</p>
       <p class="sign script" id="sign"></p>
     </article>
-    <a class="next" href="#mung-cuoi" style="border-color:var(--paper);color:var(--paper)" id="toGift">Hộp mừng cưới ↓</a>
+    <a class="next btn light" href="#mung-cuoi">Hộp mừng cưới ↓</a>
   </div>
 </section>
 
@@ -228,16 +298,11 @@ details.demo summary::-webkit-details-marker{display:none}
       <button class="btn fill" type="button" id="giftBtn" style="margin-top:14px">Gửi lời chúc phúc</button>
       <div class="qrbox" id="qrbox">
         <div class="qr" id="qr"></div>
-        <p class="small">Nhấn giữ vào mã để lưu ảnh, rồi mở app ngân hàng và quét từ thư viện ảnh</p>
-        <p style="margin-top:12px">Timo · Hoàn & Uyên</p>
+        <p style="margin-top:10px">Timo · Hoàn &amp; Uyên</p>
         <p class="acc" id="acc"></p>
-        <p class="small">Nội dung chuyển khoản</p>
-        <p class="memo" id="memo"></p>
-        <div class="btns">
-          <button class="btn" type="button" data-copy="acc">Chép số tài khoản</button>
-          <button class="btn" type="button" data-copy="memo">Chép nội dung</button>
-        </div>
-        <p class="small" style="margin-top:10px">Số tài khoản và mã QR đang là mẫu, chưa chuyển tiền được</p>
+        <p class="small">Nội dung: <span class="memo" id="memo"></span></p>
+        <div class="btns"><a class="btn fill" id="saveQr" download="QR-mung-cuoi-Hoan-Uyen.png" href="#">Lưu mã QR</a></div>
+        <p class="small" style="margin-top:10px" id="saveHint">Lưu xong, mở app ngân hàng và chọn quét mã từ ảnh. Nếu nút không tải được, nhấn giữ vào mã để lưu ảnh.</p>
       </div>
     </div>
   </div>
@@ -245,12 +310,12 @@ details.demo summary::-webkit-details-marker{display:none}
 
 <footer>Hoàn &amp; Uyên · 2027</footer>
 
-<dialog id="lb" style="padding:0;border:0;background:transparent;max-width:96vw;max-height:92vh"><img id="lbImg" alt="" style="max-width:96vw;max-height:88vh;display:block;border-radius:10px"><form method="dialog" style="text-align:center;margin-top:8px"><button class="btn fill" style="border-color:var(--paper)">Đóng</button></form></dialog>
+<dialog id="lb"><img id="lbImg" alt=""><form method="dialog" style="text-align:center;margin-top:8px"><button class="btn fill">Đóng</button></form></dialog>
 <button id="music" type="button" aria-label="Bật tắt nhạc">♪</button>
 <audio id="audio" src="nhac.mp3" loop preload="none"></audio>
 
 <details class="demo">
-  <summary>Thử tham số ▴</summary>
+  <summary>Xem thử ▴</summary>
   <div class="in">
     <div class="seg" role="group" aria-label="Phiên bản">
       <button type="button" id="bTrai" aria-pressed="true">Nhà trai</button>
@@ -266,32 +331,32 @@ details.demo summary::-webkit-details-marker{display:none}
 <script>
 {
 const $=i=>document.getElementById(i);
-// ---- data (from the printed cards) ----
-const BANK={bin:'970454',acc:'0000000000'}; // sample only: replace with the real Timo account
-const D={
-  trai:{fam:'Gia đình Kim – Thủy',le:'Lễ Tân Hôn',a:'Hoàn',b:'Uyên',n1:'Nguyễn Thiên Hoàn',n2:'Phạm Thu Uyên',r1:'Trưởng Nam',r2:'Trưởng Nữ',
-    t:'2027-01-23T09:30:00+07:00',std:'23 . 01 . 2027',
-    par:[['Nhà trai','Ông Nguyễn Thiên Kim','Bà Nguyễn Thị Thu Thủy','210/10 Săm Brăm, TDP 9, P. Ea Kao, Đắk Lắk'],['Nhà gái','Ông Phạm Văn Tường','Bà Lê Thanh Thủy','56 Nơ Trang Gưh, X. Cư Jút, Lâm Đồng']],
-    le:{tag:'LỄ CƯỚI',at:'Hôn lễ được cử hành tại tư gia',place:'Tư gia nhà trai',addr:'210/10 Săm Brăm, TDP 9, P. Ea Kao, Đắk Lắk',time:'Vào lúc 09 giờ 30 · Thứ Bảy',date:'23.01.2027',lunar:'Nhằm ngày 16 tháng 12 năm Bính Ngọ'},
-    tiec:{tag:'TIỆC CƯỚI',at:'Đến dự buổi tiệc chung vui cùng gia đình chúng tôi tại',place:'Thanh Lịch',pre:'Nhà hàng tiệc cưới',addr:'270 Trần Phú, Buôn Ma Thuột, Đắk Lắk',time:'Vào lúc 11 giờ 00 · Thứ Bảy',date:'23.01.2027',lunar:'Nhằm ngày 16 tháng 12 năm Bính Ngọ'}},
-  gai:{fam:'Gia đình Tường – Thủy',le:'Lễ Vu Quy',a:'Uyên',b:'Hoàn',n1:'Phạm Thu Uyên',n2:'Nguyễn Thiên Hoàn',r1:'Trưởng Nữ',r2:'Trưởng Nam',
-    t:'2027-01-22T09:00:00+07:00',std:'22 . 01 . 2027',
-    par:[['Nhà gái','Ông Phạm Văn Tường','Bà Lê Thanh Thủy','56 Nơ Trang Gưh, X. Cư Jút, Lâm Đồng'],['Nhà trai','Ông Nguyễn Thiên Kim','Bà Nguyễn Thị Thu Thủy','210/10 Săm Brăm, TDP 9, P. Ea Kao, Đắk Lắk']],
-    le:{tag:'LỄ VU QUY',at:'Hôn lễ được cử hành tại',place:'Tư gia nhà gái',addr:'56 Nơ Trang Gưh, X. Cư Jút, Lâm Đồng',time:'Vào lúc 09 giờ 00 · Thứ Sáu',date:'22.01.2027',lunar:'Nhằm ngày 15 tháng 12 năm Bính Ngọ'},
-    tiec:{tag:'TIỆC CƯỚI',at:'Đến dự buổi tiệc chung vui cùng gia đình chúng tôi tại',place:'Tất Thắng',pre:'Nhà hàng · Sảnh Ruby',addr:'Số 06 Huỳnh Thúc Kháng, Cư Jút, Lâm Đồng',time:'Vào lúc 11 giờ 00 · Thứ Sáu',date:'22.01.2027',lunar:'Nhằm ngày 15 tháng 12 năm Bính Ngọ'}}
-};
-// Ảnh mẫu từ Unsplash (giấy phép miễn phí). Khi có ảnh cưới thật: đặt file vào thư mục anh/ và thay danh sách này, ví dụ 'anh/01.jpg'.
+// ===== Số tài khoản: thay bằng tài khoản Timo thật (BIN 970454 = BVBank, ngân hàng của Timo; cần xác nhận) =====
+const BANK={bin:'970454',acc:'0000000000',name:'Hoàn & Uyên'};
+// ===== Ảnh: mẫu từ Unsplash. Khi có ảnh thật, đặt vào thư mục anh/ rồi sửa, ví dụ 'anh/01.jpg' =====
 const COVER='https://images.unsplash.com/photo-1759271493839-be0cf1d86537?auto=format&fit=crop&w=1000&q=70';
-const ALBUM=["https://images.unsplash.com/photo-1519741414274-5b1ee71137fa?auto=format&fit=crop&w=900&q=70", "https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=900&q=70", "https://images.unsplash.com/photo-1544717304-14d94551b7dc?auto=format&fit=crop&w=900&q=70", "https://images.unsplash.com/photo-1761211488163-67bc659a8180?auto=format&fit=crop&w=900&q=70", "https://images.unsplash.com/photo-1579119113911-167787eed17b?auto=format&fit=crop&w=900&q=70"];
+const ALBUM=['1519741414274-5b1ee71137fa','1595407753234-0882f1e77954','1544717304-14d94551b7dc','1761211488163-67bc659a8180','1579119113911-167787eed17b'].map(i=>'https://images.unsplash.com/photo-'+i+'?auto=format&fit=crop&w=900&q=70');
+// ===== Nội dung thiệp (theo thiệp giấy) =====
+const D={
+  trai:{fam:'Gia đình Kim – Thủy',leName:'Lễ Tân Hôn',a:'Hoàn',b:'Uyên',n1:'Nguyễn Thiên Hoàn',n2:'Phạm Thu Uyên',r1:'Trưởng Nam',r2:'Trưởng Nữ',
+    t:'2027-01-23T09:30:00+07:00',std:'23 . 01 . 2027',big:['23','01','27'],when:'Thứ Bảy · 16 tháng Chạp Bính Ngọ',
+    par:[['Nhà trai','Ông Nguyễn Thiên Kim','Bà Nguyễn Thị Thu Thủy','210/10 Săm Brăm, TDP 9','P. Ea Kao, Đắk Lắk'],['Nhà gái','Ông Phạm Văn Tường','Bà Lê Thanh Thủy','56 Nơ Trang Gưh','X. Cư Jút, Lâm Đồng']],
+    le:{tag:'LỄ TÂN HÔN',at:'Hôn lễ được cử hành tại tư gia',place:'Tư gia nhà trai',addr:'210/10 Săm Brăm, TDP 9, P. Ea Kao, Đắk Lắk',time:'Vào lúc 09 giờ 30 · Thứ Bảy',date:'23.01.2027',lunar:'Nhằm ngày 16 tháng 12 năm Bính Ngọ'},
+    tiec:{tag:'TIỆC CƯỚI',at:'Đến dự buổi tiệc chung vui cùng gia đình chúng tôi tại',pre:'Nhà hàng tiệc cưới',place:'Thanh Lịch',addr:'270 Trần Phú, Buôn Ma Thuột, Đắk Lắk',time:'Vào lúc 11 giờ 00 · Thứ Bảy',date:'23.01.2027',lunar:'Nhằm ngày 16 tháng 12 năm Bính Ngọ'}},
+  gai:{fam:'Gia đình Tường – Thủy',leName:'Lễ Vu Quy',a:'Uyên',b:'Hoàn',n1:'Phạm Thu Uyên',n2:'Nguyễn Thiên Hoàn',r1:'Trưởng Nữ',r2:'Trưởng Nam',
+    t:'2027-01-22T09:00:00+07:00',std:'22 . 01 . 2027',big:['22','01','27'],when:'Thứ Sáu · 15 tháng Chạp Bính Ngọ',
+    par:[['Nhà gái','Ông Phạm Văn Tường','Bà Lê Thanh Thủy','56 Nơ Trang Gưh','X. Cư Jút, Lâm Đồng'],['Nhà trai','Ông Nguyễn Thiên Kim','Bà Nguyễn Thị Thu Thủy','210/10 Săm Brăm, TDP 9','P. Ea Kao, Đắk Lắk']],
+    le:{tag:'LỄ VU QUY',at:'Hôn lễ được cử hành tại',place:'Tư gia nhà gái',addr:'56 Nơ Trang Gưh, X. Cư Jút, Lâm Đồng',time:'Vào lúc 09 giờ 00 · Thứ Sáu',date:'22.01.2027',lunar:'Nhằm ngày 15 tháng 12 năm Bính Ngọ'},
+    tiec:{tag:'TIỆC CƯỚI',at:'Đến dự buổi tiệc chung vui cùng gia đình chúng tôi tại',pre:'Nhà hàng · Sảnh Ruby',place:'Tất Thắng',addr:'Số 06 Huỳnh Thúc Kháng, Cư Jút, Lâm Đồng',time:'Vào lúc 11 giờ 00 · Thứ Sáu',date:'22.01.2027',lunar:'Nhằm ngày 15 tháng 12 năm Bính Ngọ'}}
+};
 
-// ---- link params: ?m=base64url("t|Tên khách|NOI DUNG") ----
+// ===== link: ?m=base64url("t|Tên khách|NOI DUNG") =====
 const dec=m=>{try{const b=atob(m.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))).split('|')}catch(e){return null}};
 const q=new URLSearchParams(location.search),M=q.get('m')&&dec(q.get('m'));
 const st=M?{side:M[0]==='g'?'gai':'trai',guest:M[1]||'Quý khách',memo:M[2]||''}:{side:'trai',guest:$('fName').value,memo:$('fMemo').value};
 $('fName').value=st.guest;$('fMemo').value=st.memo;
 if(M)document.querySelector('details.demo').hidden=true;
 
-// ---- helpers ----
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().slice(0,25);
 const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
@@ -299,34 +364,36 @@ function crc(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;f
 function vietqr(memo){const a=tlv('00','A000000727')+tlv('01',tlv('00',BANK.bin)+tlv('01',BANK.acc))+tlv('02','QRIBFTTA');let p=tlv('00','01')+tlv('01','11')+tlv('38',a)+tlv('53','704')+tlv('58','VN')+(memo?tlv('62',tlv('08',memo)):'')+'6304';return p+crc(p)}
 const maps=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 
-// wax seal from the hanging-tag design: oval, double ring, stacked names, heart, date
-const seal=(k,date)=>`<svg viewBox="0 0 150 200" aria-hidden="true"><defs><radialGradient id="w${k}" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="var(--wax)"/><stop offset="1" stop-color="var(--wax2)"/></radialGradient></defs>
-<path fill="url(#w${k})" d="M75 3c10 0 13 7 21 9s16 0 21 8 1 15 6 22 12 11 12 21-6 13-7 22 4 17-1 25-13 5-18 13-3 16-11 21-15-1-23 2-11 12-20 12-12-8-20-11-16 3-22-4-2-15-7-22-12-10-12-20 6-13 6-22-6-16-2-24 12-7 17-14 2-16 10-21 15 1 23-2S65 3 75 3z"/>
-<ellipse cx="75" cy="100" rx="52" ry="76" fill="none" stroke="var(--waxt)" stroke-opacity=".55" stroke-width="2.2"/>
-<ellipse cx="75" cy="100" rx="46" ry="70" fill="none" stroke="var(--waxt)" stroke-opacity=".35" stroke-width="1"/>
-<text x="75" y="86" text-anchor="middle" font-family="Alex Brush,cursive" font-size="30" fill="var(--waxt)" fill-opacity=".9">Hoàn</text>
-<text x="75" y="103" text-anchor="middle" font-family="Playfair Display,serif" font-size="12" fill="var(--waxt)" fill-opacity=".8">&amp;</text>
-<text x="75" y="128" text-anchor="middle" font-family="Alex Brush,cursive" font-size="30" fill="var(--waxt)" fill-opacity=".9">Uyên</text>
-<path transform="translate(75,140) scale(.6)" d="M0,4 C-6,-2 -10,-6 -6,-9 C-3,-11 0,-8 0,-6 C0,-8 3,-11 6,-9 C10,-6 6,-2 0,4Z" fill="var(--waxt)" fill-opacity=".85"/>
-<text x="75" y="158" text-anchor="middle" font-family="Playfair Display,serif" font-weight="600" font-size="10" letter-spacing=".5" fill="var(--waxt)" fill-opacity=".8">${date}</text></svg>`;
+// ===== wax seal = the full hanging-tag logo, oval, no date =====
+const blob=(()=>{const n=36,cx=75,cy=100,rx=72,ry=96;let d='';for(let i=0;i<=n;i++){const t=i/n*Math.PI*2,w=1+.035*Math.sin(t*7)+.02*Math.sin(t*13+1);d+=(i?'L':'M')+(cx+Math.cos(t)*rx*w).toFixed(1)+' '+(cy+Math.sin(t)*ry*w).toFixed(1)}return d+'Z'})();
+const seal=k=>`<svg viewBox="0 0 150 200" aria-hidden="true"><defs><radialGradient id="w${k}" cx="35%" cy="26%" r="85%"><stop offset="0" stop-color="var(--wax)"/><stop offset=".75" stop-color="var(--wax2)"/><stop offset="1" stop-color="var(--wax2)"/></radialGradient></defs>
+<path d="${blob}" fill="url(#w${k})" style="filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))"/>
+<ellipse cx="75" cy="100" rx="60" ry="84" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="5"/>
+<ellipse cx="75" cy="100" rx="60" ry="84" fill="none" stroke="var(--waxt)" stroke-opacity=".75" stroke-width="3.2"/>
+<ellipse cx="75" cy="100" rx="53" ry="77" fill="none" stroke="var(--waxt)" stroke-opacity=".5" stroke-width="1"/>
+<circle cx="63" cy="34" r="2.6" fill="none" stroke="var(--waxt)" stroke-opacity=".5" stroke-width="1"/><circle cx="87" cy="34" r="2.6" fill="none" stroke="var(--waxt)" stroke-opacity=".5" stroke-width="1"/>
+<g font-family="Alex Brush,cursive" text-anchor="middle"><text x="75.8" y="90.8" font-size="38" fill="#000" fill-opacity=".25">Hoàn</text><text x="75" y="90" font-size="38" fill="var(--waxt)" fill-opacity=".95">Hoàn</text>
+<text x="75.8" y="141.8" font-size="38" fill="#000" fill-opacity=".25">Uyên</text><text x="75" y="141" font-size="38" fill="var(--waxt)" fill-opacity=".95">Uyên</text></g>
+<text x="75" y="110" text-anchor="middle" font-family="Playfair Display,serif" font-size="15" fill="var(--waxt)" fill-opacity=".85">&amp;</text>
+<path transform="translate(75,158) scale(.85)" d="M0,4 C-6,-2 -10,-6 -6,-9 C-3,-11 0,-8 0,-6 C0,-8 3,-11 6,-9 C10,-6 6,-2 0,4Z" fill="var(--waxt)" fill-opacity=".9"/></svg>`;
 
-const ev=e=>`<span class="tag">${e.tag}</span><p class="at caps">${e.at}</p>${e.pre?`<p class="at caps" style="font-weight:600;margin-top:6px">${e.pre}</p>`:''}
+const ev=e=>`<span class="tg">${e.tag}</span><p class="at caps">${e.at}</p>${e.pre?`<p class="at caps" style="font-weight:600;margin-top:6px">${e.pre}</p>`:''}
 <p class="place script">${e.place}</p><p class="addr">${e.addr}</p><p class="time caps">${e.time}</p><p class="date num">${e.date}</p><p class="lunar">(${e.lunar})</p>
 <div class="btns"><a class="btn fill" href="${maps(e.addr)}" target="_blank" rel="noopener">Chỉ đường</a></div>`;
 
-let tick;
+let tick,qrObj=null;
 function render(){
   const d=D[st.side];
   document.documentElement.classList.toggle('gai',st.side==='gai');
   $('bTrai').setAttribute('aria-pressed',st.side==='trai');$('bGai').setAttribute('aria-pressed',st.side==='gai');
-  document.querySelectorAll('.half').forEach((h,i)=>h.innerHTML=seal(i,d.le.date));
-  $('stdDate').textContent=d.std;
-  $('toName').textContent=st.guest;
-  $('lNames').textContent=d.a+' & '+d.b;
-  $('heroNames').innerHTML=esc(d.a)+'<i>&amp;</i>'+esc(d.b);
-  $('heroDate').textContent=d.le.date;
-  $('par').innerHTML=d.par.map(p=>`<div><small class="caps">${p[0]}</small><b>${p[1]}</b><b>${p[2]}</b><small>${p[3]}</small></div>`).join('');
-  $('leName').textContent=d.le_name||d.le_title||(st.side==='trai'?'Lễ Tân Hôn':'Lễ Vu Quy');
+  document.querySelectorAll('.half').forEach((h,i)=>h.innerHTML=seal(i));
+  $('stdDate').textContent=d.std;$('toName').textContent=st.guest;$('lNames').textContent=d.a+' & '+d.b;
+  $('heroLe').textContent=d.leName;$('hA').textContent=d.a;$('hB').textContent=d.b;
+  $('bigDate').innerHTML=d.big.map(x=>`<span>${x}</span>`).join('');
+  $('heroDate').textContent=d.le.date;$('heroWhen').textContent=d.when;
+  // parents: 2 columns, rows aligned (label, Ông, Bà, address 1, address 2)
+  $('par').innerHTML=[0,1,2,3,4].map(r=>d.par.map(p=>`<div class="${['lb caps','nm','nm','ad','ad'][r]}"${r===4?' style="margin-top:0"':''}>${esc(p[r])}</div>`).join('')).join('');
+  $('leName').textContent=d.leName;
   $('n1').textContent=d.n1;$('n2').textContent=d.n2;$('r1').textContent=d.r1;$('r2').textContent=d.r2;
   $('le').innerHTML=`<p class="k caps">${esc(d.fam)} trân trọng kính mời</p><p class="kg script">${esc(st.guest)}</p>`+ev(d.le);
   $('tiec').innerHTML=ev(d.tiec);
@@ -334,33 +401,52 @@ function render(){
   $('coverImg').src=COVER;
   $('strip').innerHTML=ALBUM.map((u,i)=>`<button type="button" aria-label="Xem ảnh ${i+1}" data-big="${i}"><div class="ph"><img src="${u}" alt="Ảnh cưới ${i+1}" loading="lazy"></div></button>`).join('');
   const m=plain(st.memo);$('memo').textContent=m||'(trống)';$('acc').textContent=BANK.acc.replace(/(\d{4})(?=\d)/g,'$1 ');
-  try{const qr=qrcode(0,'M');qr.addData(vietqr(m));qr.make();$('qr').innerHTML='<img alt="Mã QR mừng cưới" src="'+qr.createDataURL(6,0)+'">'}catch(e){$('qr').textContent='Mã QR sẽ hiện ở đây'}
+  try{qrObj=qrcode(0,'M');qrObj.addData(vietqr(m));qrObj.make();$('qr').innerHTML='<img alt="Mã QR mừng cưới" src="'+qrObj.createDataURL(8,0)+'">'}catch(e){qrObj=null;$('qr').textContent='Mã QR sẽ hiện ở đây'}
   clearInterval(tick);const T=new Date(d.t);const up=()=>{const s=Math.max(0,(T-Date.now())/1e3|0);$('cd').innerHTML=[[s/86400|0,'ngày'],[s%86400/3600|0,'giờ'],[s%3600/60|0,'phút'],[s%60,'giây']].map(([n,l])=>`<div><b class="num">${n}</b><span>${l}</span></div>`).join('')};up();tick=setInterval(up,1000);
 }
+// ===== Lưu mã QR: vẽ một tấm thiệp nhỏ có mã QR rồi tải về PNG =====
+async function qrCard(){
+  if(!qrObj)return null;
+  try{await document.fonts.load('60px "Alex Brush"');await document.fonts.load('600 20px Montserrat')}catch(e){}
+  const cs=getComputedStyle(document.documentElement),c=document.createElement('canvas'),W=720,H=980;c.width=W;c.height=H;
+  const g=c.getContext('2d'),ink=cs.getPropertyValue('--ink').trim(),sec=cs.getPropertyValue('--sec').trim(),gold=cs.getPropertyValue('--gold').trim(),soft=cs.getPropertyValue('--soft').trim();
+  g.fillStyle=sec;g.fillRect(0,0,W,H);g.strokeStyle=gold;g.lineWidth=2;g.strokeRect(24,24,W-48,H-48);
+  g.fillStyle=ink;g.textAlign='center';g.font='88px "Alex Brush", cursive';g.fillText('Hoàn & Uyên',W/2,150);
+  g.font='500 22px Montserrat, sans-serif';g.fillStyle=soft;g.fillText('MỪNG CƯỚI',W/2,200);
+  const n=qrObj.getModuleCount(),size=480,cell=size/n,x0=(W-size)/2,y0=240;
+  g.fillStyle='#fff';g.fillRect(x0-24,y0-24,size+48,size+48);g.fillStyle='#111';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qrObj.isDark(r,k))g.fillRect(Math.floor(x0+k*cell),Math.floor(y0+r*cell),Math.ceil(cell),Math.ceil(cell));
+  g.fillStyle=ink;g.font='600 26px Montserrat, sans-serif';g.fillText('Timo · '+BANK.acc.replace(/(\d{4})(?=\d)/g,'$1 '),W/2,y0+size+80);
+  g.font='22px Montserrat, sans-serif';g.fillStyle=soft;g.fillText('Nội dung: '+($('memo').textContent),W/2,y0+size+120);
+  return c.toDataURL('image/png');
+}
+$('saveQr').addEventListener('click',async e=>{
+  const a=e.currentTarget;if(a.dataset.ready)return;e.preventDefault();
+  const url=await qrCard();if(!url)return;
+  a.href=url;a.dataset.ready=1;a.click();delete a.dataset.ready;
+  $('qr').innerHTML='<img alt="Mã QR mừng cưới" src="'+url+'">';
+});
+// ===== envelope =====
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.ph'))e.target.removeAttribute('src')},true);
-// ---- envelope ----
 const B=document.body;let t1;
 const audio=$('audio'),mb=$('music');
 audio.addEventListener('canplay',()=>mb.classList.add('has'),{once:true});
 function open(){if(B.classList.contains('open'))return;B.classList.add('open');try{audio.play().catch(()=>{})}catch(e){}t1=setTimeout(()=>{B.classList.add('done');scrollTo(0,0)},2700)}
 $('seal').addEventListener('click',open);
-$('replay').addEventListener('click',()=>{clearTimeout(t1);B.classList.remove('open','done')});
+$('replay').addEventListener('click',()=>{clearTimeout(t1);B.classList.remove('open','done');scrollTo(0,0)});
 mb.addEventListener('click',()=>audio.paused?audio.play():audio.pause());
-// ---- nav highlight ----
+// ===== nav highlight =====
 const links=[...document.querySelectorAll('nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['album','thu-moi','mung-cuoi'].forEach(i=>io.observe($(i)));
-// ---- album arrows ----
+// ===== album =====
 const sc=dir=>{const s=$('strip');s.scrollBy({left:dir*s.clientWidth*.7,behavior:'smooth'})};
 $('prev').addEventListener('click',()=>sc(-1));$('nextP').addEventListener('click',()=>sc(1));
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')sc(1);if(e.key==='ArrowLeft')sc(-1)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(!b)return;$('lbImg').src=ALBUM[+b.dataset.big].replace('w=900','w=1600');$('lb').showModal()});
 $('lb').addEventListener('click',e=>{if(e.target.id==='lb')$('lb').close()});
-// ---- gift ----
 $('giftBtn').addEventListener('click',()=>$('qrbox').classList.toggle('show'));
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const o=b.textContent;const v=b.dataset.copy==='acc'?BANK.acc:$('memo').textContent;try{await navigator.clipboard.writeText(v);b.textContent='Đã chép'}catch(x){b.textContent='Không chép được'}setTimeout(()=>b.textContent=o,1600)});
-// ---- demo panel ----
-
+// ===== owner preview panel =====
 $('bTrai').addEventListener('click',()=>{st.side='trai';render()});
 $('bGai').addEventListener('click',()=>{st.side='gai';render()});
 $('fName').addEventListener('input',e=>{st.guest=e.target.value||'Quý khách';render()});
