@@ -118,7 +118,7 @@ const setSide=s=>{side=s;$('sTrai').setAttribute('aria-pressed',s==='trai');$('s
 $('sTrai').addEventListener('click',()=>setSide('trai'));$('sGai').addEventListener('click',()=>setSide('gai'));
 ['base','list','memo','msg'].forEach(i=>$(i).addEventListener('input',draw));
 if(!$('base').value)$('base').value=location.protocol.startsWith('http')&&!/claude/.test(location.host)?new URL('../',location.href).href:'https://ten-ban.github.io/thiep-cuoi/';
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){$('base').value=d.b;$('list').value=d.l;$('memo').value=d.m;$('msg').value=d.g;side=d.s||'trai'}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){$('base').value=d.b;$('list').value=d.l;$('memo').value=d.m;if(d.g&&!d.g.includes('ngày cưới của tụi mình. Thiệp mời ở đây nhé'))$('msg').value=d.g;/* bỏ lời mời mặc định cũ còn lưu */side=d.s||'trai'}}catch(e){}
 setSide(side);
 addEventListener('claude:export',e=>e.detail.setRows('#out',rows.map(r=>({'Tên khách':r.name,'Bên':r.sd==='gai'?'Nhà gái':'Nhà trai','Nội dung CK':r.ck,'Link':r.link}))));
 }
