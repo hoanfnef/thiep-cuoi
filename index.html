@@ -119,15 +119,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seal .p2{clip-path:polygon(58% 0,100% 0,100% 68%,47% 52%)}
 .seal .p3{clip-path:polygon(0 38%,47% 52%,100% 68%,100% 100%,0 100%)}
 .open .seal .whole{opacity:0}
-.open .seal .pc{opacity:1;transition:transform .75s cubic-bezier(.4,0,.7,.2),opacity .5s .3s}
-.open .seal .p1{transform:translate(-55%,90%) rotate(-38deg);opacity:0}
-.open .seal .p2{transform:translate(60%,110%) rotate(32deg);opacity:0}
-.open .seal .p3{transform:translate(-5%,160%) rotate(10deg);opacity:0}
+.open .seal .p1{animation:fall1 .9s cubic-bezier(.35,0,.7,.3) forwards}
+.open .seal .p2{animation:fall2 .9s cubic-bezier(.35,0,.7,.3) forwards}
+.open .seal .p3{animation:fall3 .9s cubic-bezier(.35,0,.7,.3) forwards}
+@keyframes fall1{0%{opacity:1;transform:none}15%{opacity:1;transform:translate(-9%,-6%) rotate(-8deg)}100%{opacity:0;transform:translate(-70%,120%) rotate(-48deg)}}
+@keyframes fall2{0%{opacity:1;transform:none}15%{opacity:1;transform:translate(9%,-7%) rotate(9deg)}100%{opacity:0;transform:translate(75%,130%) rotate(40deg)}}
+@keyframes fall3{0%{opacity:1;transform:none}15%{opacity:1;transform:translate(0,6%) rotate(3deg)}100%{opacity:0;transform:translate(-8%,190%) rotate(14deg)}}
 .open .seal::before{display:none}
+.flash{position:absolute;z-index:9;left:50%;top:47%;width:26%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.3);pointer-events:none;opacity:0;background:radial-gradient(circle,var(--f3) 0,color-mix(in srgb,var(--f3) 50%,transparent) 30%,transparent 68%)}
+.wave{position:absolute;z-index:9;left:50%;top:47%;width:26%;aspect-ratio:1;border-radius:50%;border:2px solid var(--f2);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none}
+.open .flash{animation:flash .55s ease-out}
+.open .wave{animation:wave .8s cubic-bezier(.2,.7,.3,1)}
+@keyframes flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(2.4)}}
+@keyframes wave{0%{opacity:.9;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(3.2);border-width:.5px}}
+.open .stage{animation:nudge .4s ease-out}
+@keyframes nudge{0%{transform:scale(1)}30%{transform:scale(.985)}100%{transform:scale(1)}}
+.flake{position:absolute;z-index:10;left:50%;top:47%;pointer-events:none;border-radius:1px;will-change:transform,opacity}
 .hint{margin:0;color:color-mix(in srgb,var(--paper) 85%,var(--night));font-size:14px;opacity:0;transition:opacity .5s}
 .go .hint{opacity:1;transition-delay:2.6s}
 .open .hint,.open .addr{opacity:0;transition-delay:0s}
-.open .flap{transform:rotateX(180deg);z-index:1;transition-delay:.18s}
+.open .flap{transform:rotateX(180deg);z-index:1;transition-delay:.18s,.55s}
 .open .letter{transform:translateY(-58%);transition-delay:.85s}
 .zoom .letter{z-index:20;transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .35s ease;box-shadow:none}
 .fade .letter{opacity:0}
@@ -294,6 +305,7 @@ details.demo summary::-webkit-details-marker{display:none}
         <svg class="f" viewBox="0 0 100 44.8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q0 0 2 0H98Q100 0 100 2L55 42Q50 46 45 42Z" fill="url(#gF)"/><path d="M1.5 2.5L45.6 41.2Q50 44.6 54.4 41.2L98.5 2.5" fill="none" stroke="var(--foil)" stroke-width=".3"/></svg>
         <svg class="l" viewBox="0 0 100 44.8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q0 0 2 0H98Q100 0 100 2L55 42Q50 46 45 42Z" fill="url(#pLin)"/></svg>
       </div>
+      <div class="flash"></div><div class="wave"></div>
       <div class="stamp-mini" id="stampMini"></div>
       <div class="postmark" id="postmark"></div>
       <button class="seal" id="seal" type="button" aria-label="Chạm vào tem sáp để mở thiệp">
@@ -546,11 +558,21 @@ const B=document.body,R=document.documentElement,seal=$('seal'),audio=$('audio')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let opened=false,timers=[];
 seal.addEventListener('click',()=>openNow());
+function burst(){
+  if(reduce||!Element.prototype.animate)return;
+  const env=$('env'),cs=getComputedStyle(R),cols=['--f1','--f2','--f3','--f4','--foil'].map(n=>cs.getPropertyValue(n).trim()),W=env.clientWidth;
+  for(let i=0;i<46;i++){
+    const f=document.createElement('i'),sz=(W/100)*(1.4+Math.random()*2.2),a=Math.random()*Math.PI*2,d=W*(.18+Math.random()*.42),dx=Math.cos(a)*d,dy=Math.sin(a)*d*.75,fall=W*(.25+Math.random()*.35),r0=Math.random()*360,spin=(Math.random()<.5?-1:1)*(360+Math.random()*540),dur=1300+Math.random()*900;
+    f.className='flake';if(i%3===0)f.style.clipPath='polygon(10% 0,100% 18%,85% 100%,0 70%)';f.style.width=sz+'px';f.style.height=(sz*(.5+Math.random()*.7))+'px';f.style.background=cols[i%cols.length];f.style.margin=(-sz/2)+'px 0 0 '+(-sz/2)+'px';
+    env.appendChild(f);
+    f.animate([{transform:`translate(0,0) rotate(${r0}deg) scale(.4)`,opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${r0+spin*.4}deg) rotateX(180deg) scale(1)`,opacity:1,offset:.32},{transform:`translate(${dx*1.15}px,${dy+fall}px) rotate(${r0+spin}deg) rotateX(540deg) scale(.9)`,opacity:0}],{duration:dur,easing:'cubic-bezier(.15,.6,.4,1)'}).onfinish=()=>f.remove();
+  }
+}
 function openNow(){
   if(opened)return;opened=true;
   try{navigator.vibrate&&navigator.vibrate(28)}catch(e){}
   try{audio.play().then(()=>mb.classList.remove('off')).catch(()=>{})}catch(e){}
-  B.classList.add('open');
+  B.classList.add('open');burst();
   const L=$('letter');
   timers.push(setTimeout(()=>{
     const r=L.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,s=Math.min(innerWidth*1.3/r.width,innerHeight*.85/r.height);
