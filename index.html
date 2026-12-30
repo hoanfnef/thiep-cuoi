@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiệp cưới Hoàn Uyên</title>
-<meta name="claude:search" content="Thiệp cưới online cho Hoàn và Uyên theo chủ đề thư tay gửi qua bưu điện. Tên khách được viết tay trên phong bì có tem và dấu bưu điện Buôn Ma Thuột hoặc Cư Jút. Khách nhấn giữ tem sáp để mở, tem vỡ, thiệp rút ra và phóng to thành trang. Tên in nhũ bắt sáng theo độ nghiêng điện thoại. Album 25 ảnh viền răng cưa như con tem, thư mời lễ ở tư gia và tiệc ở nhà hàng, đếm ngược, chỉ đường, hộp mừng cưới có mã QR lưu được. Nhà trai đỏ đô, kem, nhũ vàng; nhà gái hồng, trắng sữa, nhũ vàng hồng.">
-<meta property="og:title" content="Hoàn & Uyên · Thiệp mời cưới">
+<meta name="claude:search" content="Thiệp cưới online cho Hoàn và Uyên theo chủ đề thư tay gửi qua bưu điện. Tên khách được viết tay trên phong bì có tem và dấu bưu điện Buôn Ma Thuột hoặc Cư Jút. Khách chạm tem sáp để mở, tem vỡ, thiệp rút ra và phóng to thành trang. Tên in nhũ bắt sáng theo độ nghiêng điện thoại. Album 25 ảnh viền răng cưa như con tem, thư mời lễ ở tư gia và tiệc ở nhà hàng, đếm ngược, chỉ đường, hộp mừng cưới có mã QR lưu được. Nhà trai đỏ đô, kem, nhũ vàng; nhà gái hồng, trắng sữa, nhũ vàng hồng.">
+<meta property="og:title" content="Thiệp mời cưới Hoàn &amp; Uyên">
 <meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://images.unsplash.com/photo-1759271493839-be0cf1d86537?auto=format&fit=crop&w=1200&h=630&q=75">
@@ -185,7 +185,7 @@ h2{font:400 clamp(46px,12vw,64px)/1 "Alex Brush",cursive;margin:0 0 8px;color:va
 .first{max-width:460px;margin:0 auto 14px}
 .first img{--ar:4/5}
 .grid{columns:2;column-gap:12px;text-align:left}
-.count{color:var(--ink);font-size:clamp(26px,7vw,32px);line-height:1.2;margin:20px 0 0}
+.count{color:var(--ink);font-size:clamp(20px,6.3vw,32px);line-height:1.2;margin:20px 0 0}
 
 /* xem ảnh toàn màn hình */
 #lb{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(18,6,10,.94);color:#fff}
@@ -223,6 +223,7 @@ h2{font:400 clamp(46px,12vw,64px)/1 "Alex Brush",cursive;margin:0 0 8px;color:va
 .ev .tm{font-size:clamp(46px,14vw,64px);line-height:1;margin:6px 0 2px}
 .ev .dt{font-weight:600;margin:0}
 .ev .lu{color:var(--soft);font-size:14px;margin:0 0 16px}
+.ev .same{margin-bottom:16px}
 .ev .at{margin:0;font-size:15px}
 .ev .pl{font-weight:600;font-size:clamp(18px,5vw,22px);margin:2px 0 0}
 .ev .ad{color:var(--soft);margin:0 0 4px;font-size:15px}
@@ -234,8 +235,8 @@ h2{font:400 clamp(46px,12vw,64px)/1 "Alex Brush",cursive;margin:0 0 8px;color:va
 
 /* mừng cưới */
 #mung-cuoi{background:var(--paper)}
-.gift{position:relative;max-width:400px;margin:0 auto}
-.gift .perf{--r:6px;--s:18px;background:#fff;padding:12px}
+.gift{filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--ink) 22%,transparent));position:relative;max-width:400px;margin:0 auto}
+.gift .perf{--r:6px;--s:18px;background:#fff;padding:10px}
 .gift .in{border:1px solid var(--line);margin:12px;padding:24px 16px 22px}
 .gift p{margin:0}
 .qrwrap{display:none}
@@ -342,10 +343,10 @@ details.demo summary::-webkit-details-marker{display:none}
 <section id="album">
   <div class="wrap">
     <h2 class="write">Album</h2>
-    <p class="lead">Những khoảnh khắc của tụi mình. Chạm vào ảnh để xem lớn.</p>
+    <p class="lead">Chạm vào ảnh để xem lớn.</p>
     <div class="first shot"><button class="perf" type="button" data-i="0" aria-label="Xem ảnh 1"><div class="ph"><img id="coverImg" alt="Ảnh cưới 1" data-l></div></button></div>
     <div class="grid" id="grid"></div>
-    <p class="count script" id="count">Phần còn lại, tụi mình để dành cho ngày vui.</p>
+    <p class="count script" id="count"></p>
   </div>
 </section>
 
@@ -374,12 +375,12 @@ details.demo summary::-webkit-details-marker{display:none}
 <section id="mung-cuoi">
   <div class="wrap">
     <h2 class="write">Mừng cưới</h2>
-    <p class="lead">Sự hiện diện của quý khách đã là món quà quý nhất. Nếu ở xa không về kịp, quý khách có thể gửi lời chúc phúc qua đây.</p>
+    <p class="lead">Nếu ở xa không về kịp, quý khách có thể mừng cưới qua mã QR.</p>
     <div class="gift">
       <div class="perf"><div class="in">
         <p class="script" style="font-size:40px;line-height:1.1">Hoàn &amp; Uyên</p>
         <p class="small">Tài khoản Timo của hai vợ chồng</p>
-        <button class="btn fill" type="button" id="giftBtn" aria-expanded="false">Gửi lời chúc phúc</button>
+        <button class="btn fill" type="button" id="giftBtn" aria-expanded="false" aria-controls="qrwrap">Mở mã QR</button>
         <div class="qrwrap" id="qrwrap">
           <div class="qr" id="qr"></div>
           <p class="acc" id="acc"></p>
@@ -485,7 +486,7 @@ const stamp=side=>`<svg viewBox="0 0 80 100" aria-hidden="true"><defs><mask id="
 <g transform="translate(0,4)">${art[side]}</g><text x="66" y="88" text-anchor="end" font-family="Playfair Display,serif" font-weight="900" font-size="11" fill="var(--ink)">2027</text>
 <text x="12" y="88" font-family="Be Vietnam Pro,sans-serif" font-size="6.4" fill="var(--ink)">${D[side].land}</text></svg>`;
 
-const ev=e=>`<h3>${e.h}</h3><p class="tm num">${e.tm}</p><p class="dt">${D[st.side].when}</p><p class="lu">${D[st.side].lunar}</p>
+const ev=(e,full)=>`<h3>${e.h}</h3><p class="tm num">${e.tm}</p>${full?`<p class="dt">${D[st.side].when}</p><p class="lu">${D[st.side].lunar}</p>`:'<p class="dt same">Cùng ngày</p>'}
 <p class="at">${e.at}</p><p class="pl">${esc(e.pl)}</p><p class="ad">${esc(e.ad)}</p><a class="btn fill" href="${maps(e.ad)}" target="_blank" rel="noopener">Chỉ đường</a>`;
 
 let tick,qrObj=null;
@@ -502,13 +503,14 @@ function render(){
   $('heroLe').textContent=d.leName;$('hA').textContent=d.a;$('hB').textContent=d.b;
   $('bigDate').innerHTML=d.big.map(x=>`<span>${x}</span>`).join('');
   $('heroWhen').textContent=d.when;$('heroLunar').textContent=d.lunar;
+  $('count').textContent=`Hẹn gặp quý khách ngày ${d.big[0]} tháng ${d.big[1]}`;
   $('par').innerHTML=[0,1,2,3,4].map(r=>d.par.map(p=>`<div class="${['lb','nm','nm','ad ad1','ad'][r]}">${esc(p[r])}</div>`).join('')).join('');
   $('leName').textContent=d.leName;
   $('n1').textContent=d.n1;$('n2').textContent=d.n2;$('r1').textContent=d.r1;$('r2').textContent=d.r2;
-  $('le').innerHTML=`<p class="k">${esc(d.fam)} trân trọng kính mời</p><p class="guest script">${esc(st.guest)}</p>`+ev(d.le);
+  $('le').innerHTML=`<p class="k">${esc(d.fam)} trân trọng kính mời</p><p class="guest script">${esc(st.guest)}</p>`+ev(d.le,true);
   $('tiec').innerHTML=ev(d.tiec);
   $('sign').textContent=d.a+' & '+d.b+' kính mời';
-  const m=plain(st.memo);$('memo').textContent=m||'(trống)';$('acc').textContent='Timo · '+accTxt();
+  const m=plain(st.memo);$('memo').textContent=m||'(trống)';$('acc').textContent='Timo: '+accTxt();
   try{qrObj=qrcode(0,'M');qrObj.addData(vietqr(m));qrObj.make();$('qr').innerHTML='<img alt="Mã QR mừng cưới" src="'+qrObj.createDataURL(8,0)+'">'}catch(e){qrObj=null;$('qr').textContent='Mã QR sẽ hiện ở đây'}
   clearInterval(tick);const T=new Date(d.t);const up=()=>{const s=Math.max(0,(T-Date.now())/1e3|0);$('cd').innerHTML=[[s/86400|0,'ngày'],[s%86400/3600|0,'giờ'],[s%3600/60|0,'phút'],[s%60,'giây']].map(([n,l])=>`<div><b class="num">${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};up();tick=setInterval(up,1000);
 }
@@ -541,23 +543,22 @@ async function qrCard(){
   const c=document.createElement('canvas'),W=760,H=1040;c.width=W;c.height=H;const g=c.getContext('2d');
   g.fillStyle=v('--night');g.fillRect(0,0,W,H);
   const x=40,y=40,w=W-80,h=H-80,r=9,s=26;g.fillStyle='#fff';g.fillRect(x,y,w,h);
-  g.globalCompositeOperation='destination-out';
-  for(let i=0;i<=Math.round(w/s);i++){const px=x+i*w/Math.round(w/s);g.beginPath();g.arc(px,y,r,0,7);g.arc(px,y+h,r,0,7);g.fill()}
+  g.fillStyle=v('--night');
+  for(let i=0;i<=Math.round(w/s);i++){const px=x+i*w/Math.round(w/s);g.beginPath();g.arc(px,y,r,0,7);g.fill();g.beginPath();g.arc(px,y+h,r,0,7);g.fill()}
   for(let i=0;i<=Math.round(h/s);i++){const py=y+i*h/Math.round(h/s);g.beginPath();g.arc(x,py,r,0,7);g.fill();g.beginPath();g.arc(x+w,py,r,0,7);g.fill()}
-  g.globalCompositeOperation='source-over';
   g.strokeStyle=v('--foil');g.lineWidth=2;g.strokeRect(x+30,y+30,w-60,h-60);
   g.fillStyle=v('--ink');g.textAlign='center';g.font='92px "Alex Brush", cursive';g.fillText('Hoàn & Uyên',W/2,200);
   g.font='500 24px "Be Vietnam Pro", sans-serif';g.fillText('Mừng cưới',W/2,248);
   const n=qrObj.getModuleCount(),size=480,cell=size/n,x0=(W-size)/2,y0=290;g.fillStyle='#111';
   for(let rr=0;rr<n;rr++)for(let k=0;k<n;k++)if(qrObj.isDark(rr,k))g.fillRect(Math.floor(x0+k*cell),Math.floor(y0+rr*cell),Math.ceil(cell),Math.ceil(cell));
-  g.fillStyle=v('--ink');g.font='600 28px "Be Vietnam Pro", sans-serif';g.fillText('Timo · '+accTxt(),W/2,y0+size+70);
+  g.fillStyle=v('--ink');g.font='600 28px "Be Vietnam Pro", sans-serif';g.fillText('Timo: '+accTxt(),W/2,y0+size+70);
   g.font='24px "Be Vietnam Pro", sans-serif';g.fillText('Nội dung: '+$('memo').textContent,W/2,y0+size+112);
   return c.toDataURL('image/png');
 }
 $('saveQr').addEventListener('click',async e=>{const a=e.currentTarget;if(a.dataset.ready)return;e.preventDefault();const url=await qrCard();if(!url)return;a.href=url;a.dataset.ready=1;a.click();delete a.dataset.ready});
-$('giftBtn').addEventListener('click',e=>{const s=$('qrwrap').classList.toggle('show');e.currentTarget.setAttribute('aria-expanded',s)});
+$('giftBtn').addEventListener('click',e=>{const s=$('qrwrap').classList.toggle('show');e.currentTarget.setAttribute('aria-expanded',s);e.currentTarget.textContent=s?'Ẩn mã QR':'Mở mã QR'});
 
-// ===== màn mở: giữ tem để mở =====
+// ===== màn mở: chạm tem để mở =====
 const B=document.body,R=document.documentElement,seal=$('seal'),audio=$('audio'),mb=$('music');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let opened=false,timers=[];
